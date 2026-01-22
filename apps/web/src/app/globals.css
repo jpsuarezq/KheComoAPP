@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* ============================================
+   KheComo Brand Design System
+   ============================================ */
+
+:root {
+  /* Brand Colors */
+  --brand-violet: #9B4DCA;
+  --brand-magenta: #E040FB;
+  --brand-orange: #FFB347;
+  --brand-purple: #6A1B9A;
+
+  /* Base Colors */
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-magenta: var(--brand-magenta);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-purple: var(--brand-purple);
+
+  /* Fonts */
+  --font-sans: 'Poppins', var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+}
+
+/* Gradient utilities */
+.gradient-brand {
+  background: linear-gradient(135deg, var(--brand-violet) 0%, var(--brand-magenta) 100%);
+}
+
+.gradient-brand-soft {
+  background: linear-gradient(135deg, rgba(155, 77, 202, 0.1) 0%, rgba(224, 64, 251, 0.1) 100%);
+}
+
+/* Text gradient */
+.text-gradient-brand {
+  background: linear-gradient(135deg, var(--brand-violet) 0%, var(--brand-magenta) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(135deg, var(--brand-violet) 0%, var(--brand-magenta) 100%);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(155, 77, 202, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(155, 77, 202, 0.5);
+}
+
+/* Card styles */
+.card {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* Map Leaflet Fixes */
+.leaflet-div-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.custom-div-icon {
+  background: transparent !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.leaflet-marker-icon {
+  z-index: 1000 !important;
+}
